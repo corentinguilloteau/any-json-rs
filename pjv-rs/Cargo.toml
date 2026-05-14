@@ -1,0 +1,38 @@
+[package]
+name = "pajv-rs"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+description = "CLI tool for parsing and validating multiple data formats with JSON Schema"
+keywords = ["json", "cli", "validation"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+name = "any-json"
+path = "src/main.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+any-json-rs = { path = "../any-json-rs" }
+jsonschema = "0.46.5"
+
+[lints.clippy]
+all = "warn"
+correctness = { level = "deny", priority = 100 }
+suspicious = "warn"
+style = "warn"
+complexity = "warn"
+perf = "warn"
+pedantic = { level = "warn", priority = -1 }
+nursery = "allow"
+cargo = "allow"
+
+[lints.rust]
+unsafe_code = "warn"
+missing_docs = "warn"
